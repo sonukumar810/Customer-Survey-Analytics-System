@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Customer Purchase Survey Analytics System — Collect purchase behavior insights and visualize them in Power BI." />
+  <title>Customer Purchase Survey | Analytics System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">📊</span>
+        <span class="logo-text">SurveyAnalytics</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#flow" class="nav-link">How It Works</a>
+        <a href="#insights" class="nav-link">Insights</a>
+        <a href="#survey-section" class="nav-cta" id="nav-cta-btn">Fill Survey</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Live Survey · Powered by Google Forms
+      </div>
+      <h1 class="hero-title">
+        Customer Purchase
+        <span class="gradient-text">Behavior Survey</span>
+      </h1>
+      <p class="hero-subtitle">
+        Help us understand your shopping preferences. Your responses shape the analytics that power smarter business decisions — anonymously and securely.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="hero-survey-btn" onclick="openSurvey()">
+          <span class="btn-icon">📝</span>
+          Fill Survey
+          <span class="btn-arrow">→</span>
+        </button>
+        <a href="#flow" class="btn-secondary">
+          See How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="2">0</span><span class="stat-unit">min</span>
+          <span class="stat-label">to complete</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="9">0</span>
+          <span class="stat-label">questions</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="100">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">anonymous</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="dashboard-mockup">
+        <div class="mockup-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="mockup-title">Power BI Dashboard</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-kpis">
+            <div class="kpi-card">
+              <div class="kpi-label">Responses</div>
+              <div class="kpi-value">1,248</div>
+              <div class="kpi-trend up">↑ 12%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Spend</div>
+              <div class="kpi-value">₹2,840</div>
+              <div class="kpi-trend up">↑ 8%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">High Intent</div>
+              <div class="kpi-value">38%</div>
+              <div class="kpi-trend down">↓ 2%</div>
+            </div>
+          </div>
+          <div class="mockup-chart">
+            <div class="chart-bar-group">
+              <div class="chart-bar" style="--h:55%"><span>18–24</span></div>
+              <div class="chart-bar" style="--h:80%"><span>25–34</span></div>
+              <div class="chart-bar" style="--h:65%"><span>35–44</span></div>
+              <div class="chart-bar" style="--h:40%"><span>45–54</span></div>
+              <div class="chart-bar" style="--h:25%"><span>55+</span></div>
+            </div>
+            <div class="chart-label">Age Group vs Avg Spending</div>
+          </div>
+          <div class="mockup-pie-row">
+            <div class="pie-donut">
+              <svg viewBox="0 0 36 36" class="donut-svg">
+                <circle class="donut-ring" cx="18" cy="18" r="15.9155"/>
+                <circle class="donut-seg seg-1" cx="18" cy="18" r="15.9155" stroke-dasharray="42 58" stroke-dashoffset="25"/>
+                <circle class="donut-seg seg-2" cx="18" cy="18" r="15.9155" stroke-dasharray="28 72" stroke-dashoffset="-17"/>
+                <circle class="donut-seg seg-3" cx="18" cy="18" r="15.9155" stroke-dasharray="20 80" stroke-dashoffset="-45"/>
+                <circle class="donut-seg seg-4" cx="18" cy="18" r="15.9155" stroke-dasharray="10 90" stroke-dashoffset="-65"/>
+              </svg>
+              <div class="donut-center">Platform</div>
+            </div>
+            <div class="pie-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:#6c63ff"></span>Amazon 42%</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#ff6b6b"></span>Flipkart 28%</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#ffd93d"></span>Meesho 20%</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#6bcb77"></span>Others 10%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="flow-section" id="flow">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Pipeline</div>
+        <h2>How the System Works</h2>
+        <p>A full ELT pipeline from form submission to visual insight</p>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-icon-wrap" style="--c:#6c63ff">
+            <span class="step-icon">📝</span>
+          </div>
+          <div class="step-number">01</div>
+          <h3>Fill Survey</h3>
+          <p>You click the button, fill the Google Form — age, income, platform preference, and more.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-icon-wrap" style="--c:#ff6b6b">
+            <span class="step-icon">📊</span>
+          </div>
+          <div class="step-number">02</div>
+          <h3>Data Stored</h3>
+          <p>Google Sheets automatically captures every response in real time.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-icon-wrap" style="--c:#ffd93d">
+            <span class="step-icon">⚙️</span>
+          </div>
+          <div class="step-number">03</div>
+          <h3>ELT Pipeline</h3>
+          <p>Python extracts, loads raw Excel, then transforms — cleaning, deriving new KPI fields.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-icon-wrap" style="--c:#6bcb77">
+            <span class="step-icon">📈</span>
+          </div>
+          <div class="step-number">04</div>
+          <h3>Power BI Insights</h3>
+          <p>Connect the Excel output to Power BI and refresh dashboards with up-to-date visuals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INSIGHTS PREVIEW ── -->
+  <section class="insights-section" id="insights">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Insights</div>
+        <h2>What We Analyze</h2>
+        <p>Your data powers these business-critical visualizations</p>
+      </div>
+      <div class="insights-grid">
+        <div class="insight-card card-wide">
+          <div class="insight-icon">🛒</div>
+          <h3>Shopping Behavior</h3>
+          <p>Platform preference, shopping frequency, and average spending across demographics</p>
+          <div class="insight-tags">
+            <span class="tag">Age Group</span>
+            <span class="tag">Income</span>
+            <span class="tag">Platform</span>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">💡</div>
+          <h3>Decision Factors</h3>
+          <p>What drives customers to complete or abandon a purchase</p>
+          <div class="insight-tags">
+            <span class="tag">Price</span>
+            <span class="tag">Reviews</span>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">🎯</div>
+          <h3>Ad Influence</h3>
+          <p>How advertising channels affect purchase intent and conversion</p>
+          <div class="insight-tags">
+            <span class="tag">Social</span>
+            <span class="tag">Search</span>
+          </div>
+        </div>
+        <div class="insight-card card-highlight">
+          <div class="insight-icon">🚩</div>
+          <h3>High Intent Users</h3>
+          <p>Derived metric flagging customers most likely to convert based on frequency and spending</p>
+          <div class="insight-tags">
+            <span class="tag">ML-Ready</span>
+            <span class="tag">Derived Field</span>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">📉</div>
+          <h3>Drop-off Risk</h3>
+          <p>Identify where customers disengage in the purchase journey</p>
+          <div class="insight-tags">
+            <span class="tag">Risk Score</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SURVEY CTA ── -->
+  <section class="cta-section" id="survey-section">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+    <div class="cta-inner">
+      <div class="cta-badge">
+        <span class="badge-dot pulse"></span>
+        Takes only 2 minutes
+      </div>
+      <h2 class="cta-title">Ready to Share Your Experience?</h2>
+      <p class="cta-subtitle">
+        Your anonymous response helps us build better customer analytics and improve shopping experiences across India.
+      </p>
+      <button class="btn-primary btn-xl" id="cta-survey-btn" onclick="openSurvey()">
+        <span class="btn-icon">📝</span>
+        Fill the Survey Now
+        <span class="btn-arrow">→</span>
+      </button>
+      <div class="cta-note">🔒 100% anonymous &nbsp;·&nbsp; No personal info required &nbsp;·&nbsp; Opens in new tab</div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">📊</span>
+        <span class="logo-text">SurveyAnalytics</span>
+      </div>
+      <p class="footer-desc">Customer Purchase Behavior Analytics System · ELT Pipeline + Power BI</p>
+      <div class="footer-stack">
+        <span class="stack-tag">Google Forms</span>
+        <span class="stack-tag">Google Sheets</span>
+        <span class="stack-tag">Python / Pandas</span>
+        <span class="stack-tag">Power BI</span>
+      </div>
+      <p class="footer-copy">© 2025 SurveyAnalytics. Built for business insight.</p>
+    </div>
+  </footer>
+
+  <!-- ── LOADING OVERLAY ── -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <p class="loading-text">Opening Google Form…</p>
+      <p class="loading-sub">You'll be redirected in a moment</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
